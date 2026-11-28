@@ -1,0 +1,10 @@
+#,Fecha,Quién,Población,% cruce,% mutación,Elitismo,Generaciones,Aptitud ruleta,Semilla,Mejor distancia,% sobre óptimo,Tiempo (s),Notas
+0,22/11/2026,A,5,—,—,—,0,—,42,87669.63,837.44%,—,"Punto de partida: rutas aleatorias, sin AG"
+1,25/11/2026,B,50,80%,20%,2,500,ventana,42,66984.27,616.26%,,"INVÁLIDA: fallo del bucle, población real 4"
+2,25/11/2026,B,50,80%,20%,2,500,inversa,42,67476.44,621.52%,,"INVÁLIDA: fallo del bucle, población real 4"
+3,25/11/2026,B,100,80%,20%,2,500,ventana,42,64804.7,592.95%,,"INVÁLIDA: fallo del bucle, población real 4"
+4,25/11/2026,B,100,80%,20%,2,2000,ventana,42,46591.63,398.20%,,"INVÁLIDA: fallo del bucle, población real 4"
+5,28/11/2026,A,100,80%,20%,2,2000,ventana,42,18665.97,99.59%,3.9,Bucle corregido (población real 100). Misma config. que la fila 4: 46.592 -> 18.666
+6,28/11/2026,A,100,80%,20%,2,2000,inversa,42,23798.46,154.47%,4.1,"Comparación de aptitud (notebook, sección 7): inversa peor que ventana (fila 5)"
+7,28/11/2026,A,50-400,60-100%,5-80%,0-10,1000-10000,ambas,42/7/123,10598.37,13.33%,173 (total),"Batería: 60 ejecuciones, 1 parámetro cada vez, 3 semillas. Detalle en la hoja 'Experimentos detallados – AG TSP' e informe/experimentos.csv"
+8,28/11/2026,A,100,80%,50%,10,20000,ventana,42,10127.77,8.30%,39.8,MEJOR – va al informe. Combina lo mejor de la batería. Semillas 7 y 123: 10229.47 y 10767.92 (media 10375)
