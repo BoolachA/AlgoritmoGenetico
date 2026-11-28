@@ -7,7 +7,7 @@ from operadores import cruce_ciclos, mutacion_inversion
 import datos
 from datos import distancia_ruta      # distancia_ruta(ruta, D) -> float
 from datos import poblacion_inicial  # poblacion_inicial(n, tam) -> lista de rutas
-from seleccion import seleccion_ruleta   # seleccion_ruleta(poblacion, distancias) -> ruta
+from seleccion import seleccion_ruleta   # seleccion_ruleta(poblacion, distancias, k) -> k rutas
 
 
 def algoritmo_genetico(D, tam_poblacion, prob_cruce, prob_mutacion, n_elite,
@@ -39,25 +39,29 @@ def algoritmo_genetico(D, tam_poblacion, prob_cruce, prob_mutacion, n_elite,
         orden = sorted(range(len(poblacion)), key=lambda i: distancias[i])
         nueva = [list(poblacion[i]) for i in orden[:n_elite]]
 
-        
         # Selección: se eligen de una vez todos los padres (número par)
         n_hijos = tam_poblacion - len(nueva)
         padres = seleccion_ruleta(poblacion, distancias, n_hijos + n_hijos % 2)
 
+        # Cada pareja de padres produce dos hijos (cruce + mutación).
+        # IMPORTANTE: el cruce y la mutación van DENTRO de este for, para que
+        # todas las parejas tengan hijos y la población mantenga su tamaño.
         for p in range(0, len(padres), 2):
             padre1, padre2 = padres[p], padres[p + 1]
-        if random.random() < prob_cruce:
-            hijos = cruce_ciclos(padre1, padre2)
-        else:
-            hijos = (list(padre1), list(padre2))
 
-        # Mutación
-        for hijo in hijos:
-            if len(nueva) == tam_poblacion:
-                break
-            if random.random() < prob_mutacion:
-                hijo = mutacion_inversion(hijo)
-            nueva.append(hijo)
+            # Cruzamiento por ciclos (con probabilidad prob_cruce)
+            if random.random() < prob_cruce:
+                hijos = cruce_ciclos(padre1, padre2)
+            else:
+                hijos = (list(padre1), list(padre2))
+
+            # Mutación por inversión (con probabilidad prob_mutacion)
+            for hijo in hijos:
+                if len(nueva) == tam_poblacion:
+                    break
+                if random.random() < prob_mutacion:
+                    hijo = mutacion_inversion(hijo)
+                nueva.append(hijo)
 
         # Evaluación de la nueva generación
         poblacion = nueva
@@ -72,7 +76,10 @@ def algoritmo_genetico(D, tam_poblacion, prob_cruce, prob_mutacion, n_elite,
     return mejor_ruta, historial
 
 if __name__ == "__main__":
-    ciudades = datos.leer_tsp("../data/qa194.tsp")
+    import os
+    # Ruta al .tsp calculada desde este archivo: funciona se ejecute desde donde se ejecute
+    ruta_tsp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "qa194.tsp")
+    ciudades = datos.leer_tsp(ruta_tsp)
     D = datos.matriz_distancias(ciudades)
 
     mejor_ruta, historial = algoritmo_genetico(
